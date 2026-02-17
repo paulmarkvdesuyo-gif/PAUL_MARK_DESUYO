@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul Mark Desuyo · My Portfolio</title>
+    <!-- Poppins + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== STYLES (same blue theme) ========= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #00264d 0%, #1a4b7a 100%);
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .portfolio-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ebf5ff;
+            border-radius: 40px;
+            box-shadow: 0 25px 45px -14px rgba(0, 40, 80, 0.5), 0 0 0 1px #7aa9d9;
+            padding: 2.2rem 2.5rem;
+            border: 1px solid #b0d4f0;
+        }
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.8rem;
+            align-items: center;
+            justify-content: flex-start;
+            padding-bottom: 1.1rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #1a5f9e;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #003366;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            transition: 0.2s;
+            text-decoration: none;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        .nav-link i {
+            color: #1f5b9e;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        .nav-link:hover {
+            background: #c9e2ff;
+            border-color: #1f5b9e;
+            color: #00264d;
+        }
+        .nav-link:hover i {
+            color: #00264d;
+        }
+        .nav-active {
+            background: #1f5b9e !important;
+            color: #ffffff !important;
+            border-color: #b0d4f0 !important;
+        }
+        .nav-active i {
+            color: #ffffff !important;
+        }
+        .personal-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: #d9ebff;
+            padding: 1.2rem 1.8rem;
+            border-radius: 28px;
+            border: 1px solid #7aa9d9;
+        }
+        .profile-pic-2x2 {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #c9e2ff;
+            border: 3px solid #1f5b9e;
+            box-shadow: 0 8px 16px rgba(0, 40, 70, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-pic-2x2 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .name-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #003366;
+            line-height: 1.1;
+        }
+        .badge-course {
+            background: #c9e2ff;
+            color: #003366;
+            font-weight: 600;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.95rem;
+            border-left: 6px solid #1f5b9e;
+        }
+        .year-chip {
+            background: #c9e2ff;
+            color: #003366;
+            border-radius: 30px;
+            padding: 0.3rem 1.2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .content-section {
+            display: block;
+            margin-top: 1.2rem;
+            scroll-margin-top: 30px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 650;
+            font-size: 1.5rem;
+            color: #003366;
+            margin-bottom: 1.5rem;
+            border-bottom: 4px solid #7aa9d9;
+            padding-bottom: 0.5rem;
+        }
+        .section-title i {
+            color: #1f5b9e;
+            font-size: 1.8rem;
+        }
+        .objective-card, .expertise-card {
+            background: #d9ebff;
+            padding: 1.5rem 2rem;
+            border-radius: 26px;
+            border-left: 10px solid #1f5b9e;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #003366;
+            margin-bottom: 1.8rem;
+        }
+        .expertise-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .expertise-pill {
+            background: #c9e2ff;
+            border-radius: 60px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 10px rgba(0, 40, 70, 0.15);
+            border: 1px solid #1f5b9e;
+            color: #003366;
+            font-size: 1.05rem;
+        }
+        .expertise-pill i {
+            color: #1f5b9e;
+            font-size: 1.3rem;
+        }
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .achievement-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            background: #d9ebff;
+            padding: 0.9rem 1.5rem;
+            border-radius: 20px;
+            border: 1px solid #1f5b9e;
+            color: #003366;
+        }
+        .achievement-item i {
+            color: #1f5b9e;
+            font-size: 1.2rem;
+            width: 28px;
+            text-align: center;
+        }
+        .skills-badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 1rem;
+        }
+        .skill-badge {
+            background: #c9e2ff;
+            border-radius: 50px;
+            padding: 0.6rem 1.4rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #1f5b9e;
+            color: #003366;
+        }
+        .contact-card {
+            background: #d9ebff;
+            border-radius: 30px;
+            padding: 2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #7aa9d9;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #c9e2ff;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #003366;
+            font-weight: 500;
+            border: 1px solid #1f5b9e;
+            transition: 0.2s;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 8px rgba(0, 40, 70, 0.2);
+            width: fit-content;
+            min-width: 260px;
+        }
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #1f5b9e;
+            width: 24px;
+            text-align: center;
+        }
+        .contact-item:hover {
+            background: #1f5b9e;
+            color: #ffffff;
+            border-color: #b0d4f0;
+            transform: translateY(-2px);
+        }
+        .contact-item:hover i {
+            color: #ffffff;
+        }
+        .contact-intro {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #003366;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+        hr {
+            border: none;
+            border-top: 2px dashed #7aa9d9;
+            margin: 2rem 0 0.5rem;
+        }
+        .footer-note {
+            display: flex;
+            justify-content: flex-end;
+            color: #1f5b9e;
+            font-size: 0.85rem;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .footer-note i {
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        <!-- UPDATED NAVIGATION – order matches new sections -->
+        <div class="nav-menu">
+            <a href="#personal-info-section" class="nav-link" id="personal-link"><i class="fas fa-user"></i> Personal Info</a>
+            <a href="#career-objective-section" class="nav-link nav-active" id="objective-link"><i class="fas fa-bullseye"></i> Objective</a>
+            <a href="#skills-section" class="nav-link" id="skills-link"><i class="fas fa-cogs"></i> Skills</a>
+            <a href="#achievements-section" class="nav-link" id="achievements-link"><i class="fas fa-trophy"></i> Achievements</a>
+        </div>
+
+        <!-- PERSONAL HEADER (kept as visual top, but now separate from the Personal Information section) -->
+        <div class="personal-header">
+            <div style="display: flex; align-items: center; gap: 1.8rem; flex-wrap: wrap;">
+                <div class="profile-pic-2x2">
+                    <img src="https://scontent.fmnl4-3.fna.fbcdn.net/v/t39.30808-6/600321594_1301686485310331_2150421976729527239_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEGNoC_r0Vp8xtifu26nwX-fEOLyxhvKKl8Q4vLGG8oqXGzE6NuRC4BH0494b2hxV3DMDo8mVmY8GuMbH0Eokf7&_nc_ohc=2PrMKNQXGl8Q7kNvwENUhWG&_nc_oc=Admveo_toy57f_IgaIEKyvmjjvzGMUhqUu3q7AV0BM7gA8Z-t2uhU1iDB4wQc_DFfp_Qad1lMuWSQq27p4culdJk&_nc_zt=23&_nc_ht=scontent.fmnl4-3.fna&_nc_gid=E_ytv6DG16pHm4duBzgsHA&oh=00_AftI0szi8XIqrNsXQHjDspkZt_6iZQLwT47kIO82PCOmhQ&oe=699A47AA" alt="Paul Mark profile" onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-user-circle\' style=\'font-size:4rem; color:#1f5b9e;\'></i>';">
+                </div>
+                <div class="name-title">
+                    <h1>Paul Mark Desuyo</h1>
+                    <span class="badge-course"><i class="fas fa-laptop-code"></i> BS Information Technology</span>
+                </div>
+            </div>
+            <div class="year-chip">
+                <i class="fas fa-calendar-check"></i> 3rd Year · 2025-2026
+            </div>
+        </div>
+
+        <!-- ========== 1. PERSONAL INFORMATION section (new, comprehensive) ========= -->
+        <div class="content-section" id="personal-info-section">
+            <div class="section-title">
+                <i class="fas fa-address-card"></i>
+                <span>Personal Information</span>
+            </div>
+            <div class="contact-card" style="flex-direction: column; align-items: flex-start;">
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; width: 100%;">
+                    <!-- left column -->
+                    <div style="flex: 1; min-width: 240px;">
+                        <p><i class="fas fa-user-circle" style="color:#1f5b9e; width: 28px;"></i> <strong>Full name:</strong> Paul Mark Desuyo</p>
+                        <p><i class="fas fa-calendar-alt" style="color:#1f5b9e; width: 28px;"></i> <strong>Age:</strong> 21</p>
+                        <p><i class="fas fa-flag" style="color:#1f5b9e; width: 28px;"></i> <strong>Nationality:</strong> Filipino</p>
+                        <p><i class="fas fa-university" style="color:#1f5b9e; width: 28px;"></i> <strong>University:</strong> Madridejos Community College</p>
+                    </div>
+                    <!-- right column -->
+                    <div style="flex: 1; min-width: 240px;">
+                        <p><i class="fas fa-map-marker-alt" style="color:#1f5b9e; width: 28px;"></i> <strong>Address:</strong> Madridejos, Cebu, Philippines</p>
+                        <p><i class="fas fa-phone-alt" style="color:#1f5b9e; width: 28px;"></i> <strong>Contact:</strong> 09952403800</p>
+                        <p><i class="fas fa-envelope" style="color:#1f5b9e; width: 28px;"></i> <strong>Email:</strong> paulmarkvdesuyo@gmail.com</p>
+                        <p><i class="fas fa-globe" style="color:#1f5b9e; width: 28px;"></i> <strong>Languages:</strong> Cebuano, Tagalog, English</p>
+                    </div>
+                </div>
+                <!-- short intro / interests -->
+                <div style="margin-top: 1.2rem; background: #c9e2ff; padding: 1rem 1.8rem; border-radius: 50px; width: 100%; color:#003366;">
+                    <i class="fas fa-heart" style="color:#1f5b9e;"></i>  Outside tech: basketball, photography, and playing guitar.
+                </div>
+                <!-- social presence -->
+                <div style="display: flex; gap: 1rem; margin-top: 1.2rem;">
+                    <span style="background:#c9e2ff; border-radius:50%; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid #1f5b9e;" title="GitHub"><i class="fab fa-github" style="color:#1f5b9e; font-size:1.4rem;"></i></span>
+                    <span style="background:#c9e2ff; border-radius:50%; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid #1f5b9e;" title="LinkedIn"><i class="fab fa-linkedin-in" style="color:#1f5b9e; font-size:1.4rem;"></i></span>
+                    <span style="background:#c9e2ff; border-radius:50%; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid #1f5b9e;" title="Portfolio"><i class="fas fa-palette" style="color:#1f5b9e; font-size:1.4rem;"></i></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 2. CAREER OBJECTIVE section ========= -->
+        <div class="content-section" id="career-objective-section">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <span>Career Objective</span>
+            </div>
+            <div class="objective-card">
+                <i class="fas fa-quote-right" style="font-size: 1.8rem; margin-right: 0.8rem; color: #1f5b9e; float: right;"></i>
+                <strong style="font-size:1.3rem; display: block; margin-bottom: 0.75rem;">🚀 my goal</strong>
+                <p style="margin-bottom: 0.75rem;">Motivated <strong> Basketball skills</strong> I love playing basketball.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <span style="background:#1f5b9e; color:white; padding:0.2rem 1.2rem; border-radius:40px;"><i class="fas fa-check"></i> creative problem solver</span>
+                    <span style="background:#1f5b9e; color:white; padding:0.2rem 1.2rem; border-radius:40px;"><i class="fas fa-check"></i> team player</span>
+                    <span style="background:#1f5b9e; color:white; padding:0.2rem 1.2rem; border-radius:40px;"><i class="fas fa-check"></i> fast learner</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 3. SKILLS section ========= -->
+        <div class="content-section" id="skills-section">
+            <div class="section-title">
+                <i class="fas fa-cogs"></i>
+                <span>Skills & expertise</span>
+            </div>
+            <div class="expertise-card">
+                <p style="font-weight: 600; font-size: 1.2rem; margin-bottom: 0.8rem;"><i class="fas fa-code"></i> technical skills</p>
+                <div class="expertise-grid">
+                    <span class="expertise-pill"><i class="fab fa-html5"></i> HTML5 / CSS3</span>
+                    <span class="expertise-pill"><i class="fab fa-js"></i> JavaScript (ES6+)</span>
+                    <span class="expertise-pill"><i class="fab fa-react"></i> React basics</span>
+                    <span class="expertise-pill"><i class="fas fa-mobile-alt"></i> responsive design</span>
+                    <span class="expertise-pill"><i class="fab fa-figma"></i> Figma / Adobe XD</span>
+                    <span class="expertise-pill"><i class="fas fa-video"></i> Premiere / CapCut</span>
+                    <span class="expertise-pill"><i class="fas fa-paint-brush"></i> Photoshop / Canva</span>
+                    <span class="expertise-pill"><i class="fas fa-code-branch"></i> Git / GitHub</span>
+                    <span class="expertise-pill"><i class="fas fa-database"></i> SQL / SQLite</span>
+                    <span class="expertise-pill"><i class="fab fa-node"></i> Node.js (basic)</span>
+                </div>
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <span style="font-weight: 600; color: #003366;"><i class="fas fa-toolbox"></i> additional:</span>
+                <div class="skills-badge-container">
+                    <span class="skill-badge"><i class="fas fa-file-alt"></i> technical writing</span>
+                    <span class="skill-badge"><i class="fas fa-camera-retro"></i> photography</span>
+                    <span class="skill-badge"><i class="fas fa-microphone-alt"></i> audio editing</span>
+                    <span class="skill-badge"><i class="fas fa-chart-line"></i> social media graphics</span>
+                </div>
+                <!-- personal note -->
+                <p style="margin-top: 1.2rem; background: #c9e2ff; padding: 0.8rem 1.5rem; border-radius: 50px; display: inline-block; color:#003366;">
+                    <i class="fas fa-heart" style="color:#1f5b9e;"></i> I love combining design and code — every project is a chance to tell a story.
+                </p>
+            </div>
+        </div>
+
+        <!-- ========== 4. ACHIEVEMENTS section ========= -->
+        <div class="content-section" id="achievements-section">
+            <div class="section-title">
+                <i class="fas fa-medal"></i>
+                <span>Achievements & projects</span>
+            </div>
+            <div class="achievement-list">
+                <div class="achievement-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span><strong>Digital video creator</strong> — Produced 10+ educational explainer videos; improved engagement using Premiere Pro & motion graphics.</span>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-paint-brush"></i>
+                    <span><strong>Lead graphic designer</strong> — Created branding and posters for 5 major university events (enrollment, orientation, tech week).</span>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-laptop-code"></i>
+                    <span><strong>"StudyBuddy" web app</strong> — Built a React task manager with local storage; presented at IT project showcase.</span>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-trophy"></i>
+                    <span><strong>Hackathon 2025 – 'Best UI/UX'</strong> — Designed a campus lost-and-found app prototype; team won usability track.</span>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-camera"></i>
+                    <span><strong>Photography & content</strong> — Contributed to yearbook and created short-form videos for BSIT Instagram (30% reach increase).</span>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+        <div class="footer-note">
+            <span>Paul Mark Desuyo — Personal Info · Objective · Skills · Achievements <i class="fas fa-palette" style="color:#1f5b9e;"></i></span>
+        </div>
+    </div>
+
+    <!-- active states JS (updated to match new section IDs) -->
+    <script>
+        (function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            
+            function removeActiveClasses() {
+                navLinks.forEach(link => link.classList.remove('nav-active'));
+            }
+
+            function setActiveLink(sectionId) {
+                removeActiveClasses();
+                const link = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+                if (link) link.classList.add('nav-active');
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    removeActiveClasses();
+                    this.classList.add('nav-active');
+                });
+            });
+
+            function updateActiveSectionOnScroll() {
+                let currentSectionId = '';
+                const scrollPosition = window.scrollY + 150;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+
+                if (currentSectionId) {
+                    setActiveLink(currentSectionId);
+                } else {
+                    // fallback to personal-info if at top
+                    const personalSection = document.getElementById('personal-info-section');
+                    if (personalSection && window.scrollY < 100) {
+                        setActiveLink('personal-info-section');
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', updateActiveSectionOnScroll);
+            window.addEventListener('load', function() {
+                if (!window.location.hash) {
+                    setActiveLink('personal-info-section');
+                } else {
+                    const hash = window.location.hash.substring(1);
+                    setActiveLink(hash);
+                }
+                updateActiveSectionOnScroll();
+            });
+        })();
+    </script>
+</body>
+</html>
